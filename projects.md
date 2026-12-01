@@ -8,12 +8,12 @@ page_class: collection-page projects-page
 <div class="project-grid">
   <a class="project-card" href="{{ "/projects/grover-nonogram/" | relative_url }}" aria-labelledby="project-title-grover-nonogram">
     <div class="project-image">
-      <img src="{{ "/assets/images/projects/grover-nonogram-cover.png" | relative_url }}?v={{ site.github.build_revision }}" alt="Title slide of Solving a 3×3 Nonogram with Grover’s Algorithm">
+      <img src="{{ "/assets/images/projects/grover-nonogram-cover.png" | relative_url }}?v={{ site.github.build_revision }}" alt="Midterm presentation title slide for the 3×3 Nonogram Grover project">
     </div>
     <div class="project-info">
       <p class="project-meta"><span>Quantum Computing Course</span><span aria-hidden="true">·</span><time datetime="2026-11">Nov 2026</time></p>
       <h2 id="project-title-grover-nonogram">Solving a 3×3 Nonogram with Grover’s Algorithm</h2>
-      <p>A 12-qubit circuit that searches 512 possible boards using a reversible constraint-counting oracle and amplitude amplification.</p>
+      <p>Built a 12-qubit Grover oracle for a 3×3 Nonogram, then reduced the circuit to 6 qubits by encoding row clues into the search states.</p>
     </div>
   </a>
 
