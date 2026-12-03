@@ -160,7 +160,7 @@
       root.dataset.displayIteration = String(r);
       root.dataset.probability = String(state.probability);
       if (Number.isInteger(r)) {
-        readout.textContent = `Iteration ${r} · Success ${(state.probability * 100).toFixed(3)}% · (x, y) = (${state.x.toFixed(4)}, ${state.y.toFixed(4)})`;
+        readout.textContent = `Iteration ${r} · Success ${(state.probability * 100).toFixed(3)}%`;
         vector.setAttribute('aria-label', `Iteration ${r}: unit vector (${state.x.toFixed(5)}, ${state.y.toFixed(5)}), angle ${(state.phi * 180 / Math.PI).toFixed(6)} degrees`);
         plot.setAttribute('aria-label', `Iteration ${r}: theoretical success ${(state.probability * 100).toFixed(6)} percent; first peak at ${optimal}`);
       }
