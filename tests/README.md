@@ -23,13 +23,13 @@ bundle exec jekyll serve
 ```
 
 Open `/projects/grover-nonogram/`. Check the board, bit buttons, clue feedback,
-hint, solution, and candidate slider; run the Oracle through phase marking
-and uncomputation, including a board edit while it is playing. Apply row
-constraints (512 → 192 → 48 → 12), inspect valid and unused final codes, and
-switch Oracle designs. For each Grover explorer, test stepping, slider,
+hint, and solution. For each Grover explorer, test stepping, slider,
 autoplay, pause, reset during animation, rapid clicks, and iterations past
 the first peak. Check keyboard-only controls, narrow screens, dark mode,
-reduced motion, and the existing PDF/PowerPoint links.
+reduced motion, and the PDF/PowerPoint links. Both presentation PDFs should
+be visible without expanding a section; candidate browsing, Oracle walkthroughs,
+row-encoding controls, mathematics panels, and the static probability image
+are intentionally absent.
 
 During implementation, automated headless Chrome checks passed at desktop,
 390px, and 320px widths against a temporary Liquid/Sass rendering of the

@@ -5,40 +5,8 @@
   const $ = id => document.getElementById(id);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let board = Array(9).fill(0);
-  let oracleTimer = null;
-  let oracleIndex = 0;
-  let trace = [];
-  const labels = ['Row 1 [1]', 'Row 2 [2]', 'Row 3 [2]', 'Column 1 [1]', 'Column 2 [2]', 'Column 3 [1, 1]'];
-  function miniBoard(element, value, active = -1) {
-    element.classList.toggle('invalid', !value);
-    if (!value) { element.textContent = 'Unused code: no row-valid board'; element.setAttribute('aria-label', 'Unused code: no row-valid board'); return; }
-    element.innerHTML = value.map((cell, i) => `<span class="gn-mini-cell${cell ? ' filled' : ''}${active >= 0 && (active < 3 ? Math.floor(i / 3) === active : i % 3 === active - 3) ? ' active' : ''}">${cell}</span>`).join('');
-    element.setAttribute('aria-label', `Board rows: ${[0, 3, 6].map(i => value.slice(i, i + 3).join('')).join(', ')}`);
-  }
-  function makeMap(element) { element.innerHTML = M.boards.map(() => '<span></span>').join(''); }
-  makeMap($('candidate-map'));
-  makeMap($('filter-map'));
   $('puzzle-board').innerHTML = '<span aria-hidden="true"></span>' + [3, 4, 5].map(i => `<div class="gn-clue" data-clue="${i}"></div>`).join('') + [0, 1, 2].map(r => `<div class="gn-clue" data-clue="${r}"></div>` + [0, 1, 2].map(c => `<button type="button" class="gn-cell" data-cell="${r * 3 + c}"><span class="gn-cell-label">q${r * 3 + c}</span></button>`).join('')).join('');
   $('board-bits').innerHTML = board.map((_, i) => `<button type="button" class="gn-bit" data-bit="${i}"></button>`).join('');
-  function stopOracle() { clearInterval(oracleTimer); oracleTimer = null; }
-  function renderOracle() {
-    const frame = trace[oracleIndex];
-    miniBoard($('oracle-board'), board, frame.active);
-    $('oracle-counter').textContent = `${frame.count.toString(2).padStart(3, '0')} · ${frame.count} / 6`;
-    const checks = M.check(board);
-    $('oracle-checks').innerHTML = labels.map((label, i) => {
-      const seen = oracleIndex > i;
-      return `<li class="${frame.active === i ? 'active' : ''}">${label} · ${seen ? checks[i] ? '✓ Met' : '○ Not met' : 'Waiting'}</li>`;
-    }).join('');
-    let message = 'Ready to check your board.';
-    if (frame.stage === 'count') message = `${labels[frame.active]}: ${frame.pass ? 'match; increment the counter' : 'no match; leave the counter unchanged'}.`;
-    if (frame.stage === 'phase') message = frame.marked ? 'All six clues match: flip the solution amplitude’s sign. Measurement probability is unchanged.' : 'Fewer than six clues match: no phase mark. Measurement probability is unchanged.';
-    if (frame.stage === 'uncount') message = `Uncompute ${labels[frame.active]}: ${frame.pass ? 'undo its increment' : 'no increment to undo'}. The phase mark, if present, remains.`;
-    if (frame.stage === 'done') message = `Uncomputation complete: counter 000. ${frame.marked ? 'The solution keeps its phase mark.' : 'This board is unmarked.'} Only the following Diffusion changes probabilities.`;
-    $('oracle-status').textContent = message;
-    $('oracle-next').disabled = oracleIndex === trace.length - 1;
-  }
-  function resetOracle() { stopOracle(); oracleIndex = 0; trace = M.oracleTrace(M.check(board)); renderOracle(); }
   function updateBoard(message = '') {
     const checks = M.check(board);
     document.querySelectorAll('[data-cell]').forEach(button => {
@@ -58,13 +26,7 @@
       button.setAttribute('aria-label', `q${i}, row ${Math.floor(i / 3) + 1}, column ${i % 3 + 1}: ${board[i]}. Toggle cell`);
       button.setAttribute('aria-pressed', String(!!board[i]));
     });
-    const candidate = parseInt(board.join(''), 2);
-    $('candidate-range').value = candidate;
-    $('candidate-number').textContent = `${candidate} / 511`;
-    [...$('candidate-map').children].forEach((el, i) => el.classList.toggle('selected', i === candidate));
-    $('candidate-map').setAttribute('aria-label', `512 possible boards; candidate ${candidate}, bits ${board.join('')}, selected`);
     $('puzzle-status').textContent = checks.every(Boolean) ? '✓ Puzzle complete! All six clues are satisfied.' : message || `${checks.filter(Boolean).length} of 6 clues currently met. Keep exploring.`;
-    resetOracle();
   }
   function toggle(i) { board[i] = 1 - board[i]; updateBoard(); }
   document.querySelectorAll('[data-cell]').forEach(el => el.addEventListener('click', () => toggle(Number(el.dataset.cell))));
@@ -81,55 +43,7 @@
     const i = board.findIndex((cell, index) => cell !== M.solution[index]);
     if (i >= 0) { board[i] = M.solution[i]; updateBoard(`Hint: row ${Math.floor(i / 3) + 1}, column ${i % 3 + 1} should be ${board[i] ? 'filled' : 'empty'}.`); }
   });
-  $('candidate-range').addEventListener('input', e => { board = [...M.boards[Number(e.target.value)]]; updateBoard(); });
-  function nextOracle() { if (oracleIndex < trace.length - 1) oracleIndex++; renderOracle(); if (oracleIndex === trace.length - 1) stopOracle(); }
-  $('oracle-run').addEventListener('click', () => { resetOracle(); nextOracle(); if (!reduced.matches) oracleTimer = setInterval(nextOracle, 850); });
-  $('oracle-next').addEventListener('click', () => { stopOracle(); nextOracle(); });
-  $('oracle-reset').addEventListener('click', resetOracle);
   updateBoard();
-
-  let filter = 0;
-  function renderFilter() {
-    let remaining = 0;
-    [...$('filter-map').children].forEach((el, i) => { const keep = M.check(M.boards[i]).slice(0, filter).every(Boolean); el.classList.toggle('excluded', !keep); if (keep) remaining++; });
-    const previous = [512, 512, 192, 48][filter];
-    $('filter-status').textContent = filter ? `${remaining} boards remain · rows 1${filter > 1 ? `–${filter}` : ''} satisfied · ${previous - remaining} removed by this row${filter === 3 ? ' · 3 × 2 × 2 = 12' : ''}` : '512 boards · no row constraints applied';
-    $('filter-map').setAttribute('aria-label', `${remaining} solid squares remain out of 512 boards after ${filter} row constraints; outlined squares are excluded`);
-    $('filter-next').textContent = filter === 3 ? 'All row constraints applied' : `Apply row ${filter + 1} constraint`;
-    $('filter-next').disabled = filter === 3;
-  }
-  $('filter-next').addEventListener('click', () => { filter = Math.min(3, filter + 1); renderFilter(); });
-  $('filter-reset').addEventListener('click', () => { filter = 0; renderFilter(); });
-  renderFilter();
-
-  let code = '1000';
-  let compareFinal = true;
-  $('row-patterns').innerHTML = M.rowCodes.map((mapping, i) => `<fieldset><legend>Row ${i + 1} · ${i === 0 ? '2 qubits (a b)' : `1 qubit (${i === 1 ? 'c' : 'd'})`}</legend><div class="gn-pattern-buttons">${Object.entries(mapping).sort(([a], [b]) => b.localeCompare(a)).map(([bits, pattern]) => `<button type="button" data-row="${i}" data-code="${bits}" aria-label="Row ${i + 1}: pattern ${pattern}, code ${bits}">${pattern} · ${bits}</button>`).join('')}</div></fieldset>`).join('');
-  $('encoding-codes').innerHTML = Array.from({ length: 16 }, (_, i) => { const bits = i.toString(2).padStart(4, '0'); return `<button type="button" data-encoded="${bits}" class="${i >= 12 ? 'unused' : ''}" aria-label="Code ${bits}, ${i >= 12 ? 'unused' : 'row-valid'}">${bits}<small>${i >= 12 ? 'Unused' : 'Row-valid'}</small></button>`; }).join('');
-  function renderComparison() {
-    const decoded = M.decode(code);
-    const checks = decoded ? M.check(decoded) : null;
-    const columns = M.finalChecks(code);
-    $('compare-mid').setAttribute('aria-pressed', String(!compareFinal));
-    $('compare-final').setAttribute('aria-pressed', String(compareFinal));
-    $('compare-checks').innerHTML = labels.map((label, i) => `<div class="${compareFinal && i < 3 ? 'skipped' : ''}"><strong>${label}</strong><br>${compareFinal ? i < 3 ? decoded ? 'Encoded · no check' : 'Unused row code' : columns[i - 3] ? '✓ Match · +1' : '○ No match' : checks ? checks[i] ? '✓ Match · +1' : '○ No match' : 'No decoded board'}</div>`).join('');
-    const count = compareFinal ? columns.filter(Boolean).length : checks ? checks.filter(Boolean).length : 0;
-    $('compare-status').textContent = !decoded && !compareFinal ? 'This unused final code has no row-valid board to compare with the cell-based midterm encoding.' : `${compareFinal ? '2' : '3'} counter qubits · count ${count} / ${compareFinal ? 3 : 6} (${count.toString(2).padStart(compareFinal ? 2 : 3, '0')}). ${count === (compareFinal ? 3 : 6) ? 'Solution: phase mark, then uncompute to zero.' : 'No solution phase mark; uncompute to zero.'}${!decoded ? ' Unused codes cannot pass all three column checks.' : ''}`;
-  }
-  function renderEncoding() {
-    const decoded = M.decode(code);
-    miniBoard($('encoded-board'), decoded);
-    $('encoded-code').textContent = code;
-    $('encoded-status').textContent = decoded ? `Row-valid board · ${M.check(decoded).slice(3).filter(Boolean).length} of 3 column clues met` : 'Unused code: included in the 16-state superposition, never marked as a solution.';
-    document.querySelectorAll('[data-row]').forEach(el => { const row = Number(el.dataset.row); el.setAttribute('aria-pressed', String(el.dataset.code === (row === 0 ? code.slice(0, 2) : code[row + 1]))); });
-    document.querySelectorAll('[data-encoded]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.encoded === code)));
-    renderComparison();
-  }
-  document.querySelectorAll('[data-row]').forEach(el => el.addEventListener('click', () => { const row = Number(el.dataset.row); code = row === 0 ? el.dataset.code + code.slice(2) : code.slice(0, row + 1) + el.dataset.code + code.slice(row + 2); renderEncoding(); }));
-  document.querySelectorAll('[data-encoded]').forEach(el => el.addEventListener('click', () => { code = el.dataset.encoded; renderEncoding(); }));
-  $('compare-mid').addEventListener('click', () => { compareFinal = false; renderComparison(); });
-  $('compare-final').addEventListener('click', () => { compareFinal = true; renderComparison(); });
-  renderEncoding();
 
   // Both plots are drawn from one (possibly fractional, during animation) iteration.
   const explorers = [];
@@ -199,7 +113,7 @@
     explorers.push({ pause, settle: () => setIteration(iteration, false) });
     draw(0);
   });
-  function pauseAll() { stopOracle(); explorers.forEach(explorer => { explorer.pause(); explorer.settle(); }); }
+  function pauseAll() { explorers.forEach(explorer => { explorer.pause(); explorer.settle(); }); }
   document.addEventListener('visibilitychange', () => { if (document.hidden) pauseAll(); });
   window.addEventListener('pagehide', pauseAll);
   reduced.addEventListener('change', pauseAll);
