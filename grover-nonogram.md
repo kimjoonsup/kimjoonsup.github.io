@@ -10,7 +10,7 @@ This project began by turning a 3×3 Nonogram into a Grover search problem. At m
 
 | | Midterm | Final |
 | --- | --- | --- |
-| Data register | 9 cell qubits; 512 boards | 4 row-encoding qubits; 16 states |
+| Data register | 9 cell qubits | 4 row-encoding qubits |
 | Oracle counter | 3 qubits; counts 6 row and column clues | 2 qubits; counts 3 column clues |
 | Total qubits | 12 | 6 (50% fewer) |
 | Grover iterations | 17 | 3 |
