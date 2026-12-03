@@ -36,3 +36,6 @@ comments:
 
 plugins:
  - jekyll-feed
+
+exclude:
+ - tests

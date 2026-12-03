@@ -1,0 +1,12 @@
+<div class="gn-lab gn-grover" data-n="{{ include.n }}" data-max="{{ include.max }}" data-optimal="{{ include.optimal }}" data-name="{{ include.name }}">
+  <div class="gn-lab-heading"><h4>{{ include.name }} · Grover explorer</h4><span>N = {{ include.n }} · M = 1</span></div>
+  <div class="gn-plots">
+    <figure><svg class="gn-vector" viewBox="0 0 360 340" role="img" aria-label="Current Grover state vector"></svg><figcaption>x: normalized superposition of wrong states<br>y: solution state amplitude</figcaption></figure>
+    <figure><svg class="gn-probability" viewBox="0 0 360 340" role="img" aria-label="Theoretical success probability by iteration"></svg><figcaption>Success probability = y².<br>The dot follows the same state as the arrow.</figcaption></figure>
+  </div>
+  <p class="gn-readout" role="status" aria-live="polite"></p>
+  <div class="gn-controls"><button type="button" data-action="step">Run one Grover iteration</button><button type="button" data-action="play" aria-pressed="false">Auto play</button><button type="button" data-action="reset">Reset</button></div>
+  <label class="gn-slider">Iteration <output class="gn-iteration">0</output><input type="range" min="0" max="{{ include.max }}" value="0" step="1" aria-label="{{ include.name }} Grover iteration"></label>
+  <p class="gn-note">One iteration = Oracle + Diffusion. No measurement or reinitialization occurs between iterations. This is an ideal theoretical model starting from a uniform superposition, independent of the board you edited.</p>
+  <details><summary>Read the geometry and mathematics</summary><p>θ = asin(1/√N), φ<sub>r</sub> = (2r + 1)θ. The unit vector is (cos φ<sub>r</sub>, sin φ<sub>r</sub>), and P<sub>r</sub> = sin² φ<sub>r</sub>. The initial vector is tilted by θ; each full iteration rotates it by 2θ.</p><p>The Oracle reflects the vector across the x-axis. Diffusion reflects it across the initial state direction. Together, the two reflections rotate the state. A negative x or y coordinate is an amplitude, not a negative probability.</p><p>The highlighted iteration {{ include.optimal }} is the best integer choice in the first amplification peak. Continue past it to see why more iterations can reduce success.</p></details>
+</div>
