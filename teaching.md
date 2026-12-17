@@ -5,26 +5,16 @@ permalink: /teaching/
 ---
 
 <div class="teaching-list">
-  <div class="teaching-item">
-    <div class="teaching-details">
-      <p><strong>Teaching Assistant</strong>, <em>Probability and Statistics for Data Science</em></p>
-    </div>
-    <div class="teaching-date">Jul 2025</div>
-  </div>
-
-  <div class="teaching-item">
-    <div class="teaching-details">
-      <p><strong>Teaching Assistant</strong>, <em>Machine Learning and Deep Learning 1</em></p>
-      <p class="teaching-note">- Graduate-level course.</p>
-    </div>
-    <div class="teaching-date">Fall 2025</div>
-  </div>
-
-  <div class="teaching-item">
-    <div class="teaching-details">
-      <p><strong>Teaching Assistant</strong>, <em>Python for Data-Driven Business and Economics</em></p>
-      <p class="teaching-note">- English class for foreign students.</p>
-    </div>
-    <div class="teaching-date">Jul 2026</div>
-  </div>
+  <section class="teaching-item">
+    <div><h2>Python for Data-Driven Business and Economics</h2><p>Teaching assistant · Taught in English for international students</p></div>
+    <span class="teaching-date">Jul 2026</span>
+  </section>
+  <section class="teaching-item">
+    <div><h2>Machine Learning and Deep Learning 1</h2><p>Teaching assistant · Graduate course</p></div>
+    <span class="teaching-date">Fall 2025</span>
+  </section>
+  <section class="teaching-item">
+    <div><h2>Probability and Statistics for Data Science</h2><p>Teaching assistant</p></div>
+    <span class="teaching-date">Jul 2025</span>
+  </section>
 </div>

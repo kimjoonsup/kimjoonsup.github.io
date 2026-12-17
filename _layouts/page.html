@@ -1,7 +1,16 @@
 ---
 layout: default
 ---
-<article{% if page.page_class %} class="{{ page.page_class | escape }}"{% endif %}>
-  {% include meta.html post=page %}
+{% assign parts = page.url | split: '/' %}
+{% if parts[1] == 'projects' and parts[2] %}
+<main class="wrap catalog project-detail">
+  <a class="back" href="{{ '/projects/' | relative_url }}">← Projects</a>
+  <h1>{{ page.title | escape }}</h1>
+  <article class="{{ page.page_class | escape }}">{{ content }}</article>
+</main>
+{% else %}
+<main class="wrap catalog {{ page.page_class | escape }}">
+  <h1>{{ page.title | escape }}</h1>
   {{ content }}
-</article>
+</main>
+{% endif %}

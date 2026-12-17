@@ -1,13 +1,17 @@
 ---
-layout: page
+layout: study
 page_class: two-sided-acceptance
 title: "Learning to Match with Two-Sided Acceptance"
 permalink: /research/two-sided-acceptance/
+order: 1
+status: "M.S. thesis in progress"
+description: "How can a ride-hailing platform learn what riders want when it only observes their decisions after drivers accept?"
+sections:
+  - { id: "motivation", title: "Motivation" }
+  - { id: "model", title: "Model Formulation" }
+  - { id: "algorithm", title: "Algorithm" }
+  - { id: "result", title: "Theoretical Result" }
 ---
-
-**Dissertation · M.S. thesis in progress · Working title**
-
-**Advisor:** [Prof. Min-hwan Oh](https://minoh.io)
 
 <style>
 article.two-sided-acceptance .math {font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.08em;white-space:nowrap}

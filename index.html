@@ -2,176 +2,28 @@
 layout: default
 title: "Joonsup Kim"
 ---
-
-<style>
-  .home .intro {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-    align-items: center !important;
-    gap: 1.75em !important;
-  }
-
-  .home .profile-photo {
-    display: block !important;
-    width: 100% !important;
-    height: 20rem !important;
-    margin: 0 !important;
-    object-fit: contain !important;
-    box-sizing: border-box;
-  }
-
-  .home .profile-figure {
-    margin: 0 !important;
-  }
-
-  .home .profile-caption {
-    margin-top: 0.65rem !important;
-    color: light-dark(#596273, #b5bdcc) !important;
-    font-size: 0.875rem !important;
-    font-style: italic !important;
-    line-height: 1.4 !important;
-  }
-
-  .home .profile-carousel {
-    position: relative;
-    min-width: 0;
-  }
-
-  .home .profile-slides {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-  }
-
-  .home .profile-slides::-webkit-scrollbar {
-    display: none;
-  }
-
-  .home .profile-figure {
-    flex: 0 0 100%;
-    min-width: 0;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
-
-  .home .profile-controls[hidden] {
-    display: none;
-  }
-
-  .home .profile-dots {
-    display: flex;
-    justify-content: center;
-    margin-top: .25rem;
-  }
-
-  .home .profile-controls button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    cursor: pointer;
-  }
-
-  .home .profile-nav {
-    position: absolute;
-    top: 10rem;
-    transform: translateY(-50%);
-    color: #242936;
-    background: rgba(255, 255, 255, .94);
-    box-shadow: 0 1px 6px rgba(0, 0, 0, .18);
-  }
-
-  .home .profile-prev { left: .25rem; }
-  .home .profile-next { right: .25rem; }
-  .home .profile-nav svg { width: 1.25rem; height: 1.25rem; }
-  .home .profile-nav:disabled { opacity: .35; cursor: default; }
-  .home .profile-dot { background: transparent; }
-
-  .home .profile-dot::before {
-    content: "";
-    width: .5rem;
-    height: .5rem;
-    border-radius: 50%;
-    background: light-dark(#9399a5, #7e8798);
-  }
-
-  .home .profile-dot[aria-pressed="true"]::before {
-    background: light-dark(#4466ff, #6c98ff);
-  }
-
-  .home .profile-controls button:focus-visible,
-  .home .profile-slides:focus-visible {
-    outline: 2px solid light-dark(#4466ff, #6c98ff);
-    outline-offset: 2px;
-  }
-
-  .home .profile-status {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  @media (max-width: 46em) {
-    .home .intro {
-      grid-template-columns: 1fr !important;
-    }
-
-    .home .profile-photo {
-      height: 14rem !important;
-    }
-
-    .home .profile-nav { top: 7rem; }
-  }
-</style>
-
-<main class="home">
+<main class="wrap home">
   <section class="intro">
-    <div class="profile-carousel" role="region" aria-roledescription="carousel" aria-label="Photos of Joonsup Kim">
-      <div class="profile-slides" id="profile-slides" tabindex="0" role="group" aria-label="Swipe or use the left and right arrow keys to change photos">
-        <figure class="profile-figure" aria-label="1 of 2: Stamford Bridge">
-          <img class="profile-photo" src="{{ "/assets/images/joonsup-kim-profile.png" | relative_url }}?v={{ site.github.build_revision }}" alt="Joonsup Kim at Stamford Bridge" draggable="false">
-          <figcaption class="profile-caption">As you can see, I enjoy watching English football and I’m especially a big fan of Chelsea FC. This photo was taken during my visit to Stamford Bridge, Chelsea’s home stadium, which was a truly memorable experience for me!</figcaption>
-        </figure>
-        <figure class="profile-figure" aria-label="2 of 2: Tennis">
-          <img class="profile-photo" src="{{ "/assets/images/joonsup-kim-tennis.jpeg" | relative_url }}?v={{ site.github.build_revision }}" alt="Joonsup Kim holding a racket on an outdoor tennis court" loading="lazy" decoding="async" draggable="false">
-          <figcaption class="profile-caption">Outside of research, I enjoy spending time on the tennis court. I’ve been playing tennis for about five years now and have been part of tennis clubs at both Yonsei University and Seoul National University! This photo was taken when I participated in a national university tennis club tournament.</figcaption>
-        </figure>
-      </div>
-      <div class="profile-controls" hidden>
-        <button class="profile-nav profile-prev" type="button" aria-label="Previous photo" aria-controls="profile-slides" disabled>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-        </button>
-        <button class="profile-nav profile-next" type="button" aria-label="Next photo" aria-controls="profile-slides">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-        </button>
-        <div class="profile-dots" role="group" aria-label="Choose a photo">
-          <button class="profile-dot" type="button" aria-label="Show photo 1: Stamford Bridge" aria-controls="profile-slides" aria-pressed="true" data-slide="0"></button>
-          <button class="profile-dot" type="button" aria-label="Show photo 2: Tennis" aria-controls="profile-slides" aria-pressed="false" data-slide="1"></button>
-        </div>
-      </div>
-      <span class="profile-status" aria-live="polite" aria-atomic="true">Photo 1 of 2: Stamford Bridge</span>
-    </div>
-    <div class="intro-copy">
+    <div class="copy">
       <h1>Joonsup Kim</h1>
-      <p>
-        Hi, I’m Joonsup Kim. I’m an M.S. student in Data Science at Seoul National University, where I am fortunate to be advised by <a href="https://minoh.io">Prof. Min-hwan Oh</a>.
-      </p>
-      <p>
-        My research interests include data-driven decision-making, online learning, market design, and game theory. Before joining SNU, I studied Mathematics and Economics at Yonsei University.
-      </p>
+      <div class="school">Graduate School of Data Science, Seoul National University</div>
+      <p>I’m an M.S. student advised by <a class="advisor" href="https://minoh.io" target="_blank" rel="noopener">Prof. Min-hwan Oh</a>. I study how matching platforms learn the preferences of people on both sides of a market.</p>
+      <p>Before joining SNU, I studied mathematics and economics at Yonsei University.</p>
+      {% include contact.html %}
     </div>
+    <figure class="picture" aria-label="Photos of Joonsup Kim">
+      <button type="button" class="photo" aria-label="Show next photo">
+        <img id="profile-photo" src="{{ '/assets/images/joonsup-kim-tennis.webp' | relative_url }}" fetchpriority="high" alt="Joonsup Kim on a tennis court" draggable="false">
+      </button>
+      <figcaption>
+        <span class="caption" aria-live="polite">University tennis tournament</span>
+        <span class="picker" role="group" aria-label="Choose a photo" hidden>
+          <button type="button" data-src="{{ '/assets/images/joonsup-kim-profile.webp' | relative_url }}" data-caption="Stamford Bridge, London" data-alt="Joonsup Kim at Stamford Bridge" aria-label="Show photo at Stamford Bridge, London" aria-pressed="false"></button>
+          <button type="button" data-src="{{ '/assets/images/joonsup-kim-tennis.webp' | relative_url }}" data-caption="University tennis tournament" data-alt="Joonsup Kim on a tennis court" aria-label="Show photo at university tennis tournament" aria-pressed="true"></button>
+        </span>
+      </figcaption>
+    </figure>
   </section>
+  {% include research-list.html %}
 </main>
-
-<script src="{{ "/assets/js/profile-carousel.js" | relative_url }}?v={{ site.github.build_revision }}" defer></script>
+<script defer src="{{ '/assets/js/profile-carousel.js' | relative_url }}?v={{ site.github.build_revision }}"></script>

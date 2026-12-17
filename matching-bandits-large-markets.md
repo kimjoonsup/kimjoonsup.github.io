@@ -1,14 +1,18 @@
 ---
-layout: page
+layout: study
 page_class: large-market-study
 mathjax: true
 title: "Matching Bandits in Large Markets"
 permalink: /research/matching-bandits-large-markets/
+order: 2
+status: "Work in progress"
+description: "How can a freelancer find a good match among 10,000 clients with time for just 12 projects a year?"
+sections:
+  - { id: "motivation", title: "Motivation" }
+  - { id: "model", title: "Model Formulation" }
+  - { id: "theoretical-benchmark", title: "Theoretical Benchmark" }
+  - { id: "ongoing-work", title: "Ongoing Work" }
 ---
-
-**Work in Progress**
-
-**Advisor:** [Prof. Min-hwan Oh](https://minoh.io)
 
 <style>
 article.large-market-study .payoff { margin: 1.15em 0; text-align: center; break-inside: avoid; }

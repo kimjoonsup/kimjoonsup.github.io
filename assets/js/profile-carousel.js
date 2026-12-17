@@ -1,79 +1,51 @@
 (() => {
-  const carousel = document.querySelector('.profile-carousel');
-  if (!carousel) return;
+  const figure = document.querySelector('.picture');
+  if (!figure) return;
+  const image = figure.querySelector('img');
+  const caption = figure.querySelector('.caption');
+  const photo = figure.querySelector('.photo');
+  const picker = figure.querySelector('.picker');
+  const choices = Array.from(picker.querySelectorAll('button'));
+  let active = choices.findIndex(button => button.getAttribute('aria-pressed') === 'true');
 
-  const viewport = carousel.querySelector('.profile-slides');
-  const slides = Array.from(carousel.querySelectorAll('.profile-figure'));
-  const previous = carousel.querySelector('.profile-prev');
-  const next = carousel.querySelector('.profile-next');
-  const dots = Array.from(carousel.querySelectorAll('.profile-dot'));
-  const status = carousel.querySelector('.profile-status');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let current = 0;
-  let frame = null;
-  let width = viewport.clientWidth;
-
-  function update(index) {
-    current = index;
-    previous.disabled = index === 0;
-    next.disabled = index === slides.length - 1;
-    slides.forEach((slide, position) => {
-      slide.setAttribute('aria-hidden', String(position !== index));
-    });
-    dots.forEach((dot, position) => {
-      dot.setAttribute('aria-pressed', String(position === index));
-    });
-    status.textContent = `Photo ${slides[index].getAttribute('aria-label')}`;
+  function show(index) {
+    const next = (index + choices.length) % choices.length;
+    const { src, alt, caption: label } = choices[next].dataset;
+    active = next;
+    image.src = src;
+    image.alt = alt;
+    image.dataset.location = next === 0 ? 'london' : 'tennis';
+    caption.textContent = label;
+    choices.forEach((button, i) => button.setAttribute('aria-pressed', String(i === next)));
   }
-
-  function goTo(index) {
-    const target = Math.max(0, Math.min(slides.length - 1, index));
-    viewport.scrollTo({
-      left: target * viewport.clientWidth,
-      behavior: reducedMotion.matches ? 'instant' : 'smooth'
-    });
-  }
-
-  previous.addEventListener('click', () => goTo(current - 1));
-  next.addEventListener('click', () => goTo(current + 1));
-  dots.forEach((dot) => {
-    dot.addEventListener('click', () => goTo(Number(dot.dataset.slide)));
-  });
-
-  viewport.addEventListener('keydown', (event) => {
-    const targets = {
-      ArrowLeft: current - 1,
-      ArrowRight: current + 1,
-      Home: 0,
-      End: slides.length - 1
-    };
-    if (!(event.key in targets) || event.altKey || event.ctrlKey || event.metaKey) return;
+  choices.forEach((button, i) => button.addEventListener('click', () => show(i)));
+  figure.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
-    goTo(targets[event.key]);
+    show(active + (event.key === 'ArrowRight' ? 1 : -1));
+    if (picker.contains(event.target)) choices[active].focus();
   });
 
-  // Native scrolling handles touch swipes; keep controls and captions in sync.
-  viewport.addEventListener('scroll', () => {
-    if (frame !== null) return;
-    frame = requestAnimationFrame(() => {
-      frame = null;
-      if (!viewport.clientWidth) return;
-      const index = Math.max(0, Math.min(slides.length - 1,
-        Math.round(viewport.scrollLeft / viewport.clientWidth)));
-      if (index !== current) update(index);
-    });
-  }, { passive: true });
-
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(() => {
-      if (viewport.clientWidth && viewport.clientWidth !== width) {
-        width = viewport.clientWidth;
-        viewport.scrollTo({ left: current * width, behavior: 'instant' });
-      }
-    }).observe(viewport);
-  }
-
-  viewport.scrollLeft = 0;
-  update(0);
-  carousel.querySelector('.profile-controls').hidden = false;
+  let origin;
+  let swiped = false;
+  photo.addEventListener('pointerdown', event => {
+    origin = {x: event.clientX, y: event.clientY};
+    swiped = false;
+  });
+  photo.addEventListener('pointercancel', () => { origin = null; });
+  photo.addEventListener('pointerup', event => {
+    if (!origin) return;
+    const dx = event.clientX - origin.x;
+    const dy = event.clientY - origin.y;
+    origin = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      swiped = true;
+      show(active + (dx < 0 ? 1 : -1));
+    }
+  });
+  photo.addEventListener('click', event => {
+    if (!swiped || event.detail === 0) show(active + 1);
+    swiped = false;
+  });
+  picker.hidden = false;
 })();

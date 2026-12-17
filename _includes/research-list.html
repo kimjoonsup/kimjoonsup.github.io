@@ -1,0 +1,18 @@
+{% assign studies = site.pages | where: "layout", "study" | sort: "order" %}
+<section class="studies{% if include.full %} extended{% endif %}" aria-label="Research">
+  {% unless include.full %}
+    <h2><a href="{{ '/research/' | relative_url }}">Selected research</a></h2>
+  {% endunless %}
+  <div class="entries">
+    {% for study in studies %}
+      <a class="entry" href="{{ study.url | relative_url }}">
+        <div class="typ">{{ study.status | escape }}</div>
+        <div>
+          {% if include.full %}<h2>{{ study.title | escape }}</h2>{% else %}<h3>{{ study.title | escape }}</h3>{% endif %}
+          <p>{{ study.description | escape }}</p>
+          {% if include.full %}<p class="adv">Advisor · Prof. Min-hwan Oh</p>{% endif %}
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>

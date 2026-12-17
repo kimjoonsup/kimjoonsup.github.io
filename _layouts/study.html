@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<main class="wrap reading">
+  <div class="back"><a href="{{ '/research/' | relative_url }}">Research</a> <span>/</span> {{ page.status | escape }}</div>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="byline">Advisor · <a class="advisor" href="https://minoh.io" target="_blank" rel="noopener">Prof. Min-hwan Oh</a></div>
+  <div class="reading-grid">
+    <nav class="contents" aria-label="Sections">
+      {% for part in page.sections %}
+        <a href="#{{ part.id }}">{{ part.title | escape }}</a>
+      {% endfor %}
+    </nav>
+    <article class="{{ page.page_class | escape }}">
+      {{ content }}
+    </article>
+  </div>
+  <dialog id="figure-viewer" aria-label="Enlarged research figure">
+    <button type="button" aria-label="Close enlarged figure">×</button>
+    <div></div>
+  </dialog>
+</main>
+<script defer src="{{ '/assets/js/study-figures.js' | relative_url }}?v={{ site.github.build_revision }}"></script>
