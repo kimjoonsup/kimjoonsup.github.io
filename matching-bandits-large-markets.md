@@ -11,27 +11,10 @@ permalink: /research/matching-bandits-large-markets/
 **Advisor:** [Prof. Min-hwan Oh](https://minoh.io)
 
 <style>
-article.large-market-study .market-comparison {
-  display: table;
-  width: 100%;
-  table-layout: fixed;
-  font-size: .96em;
-}
-article.large-market-study .market-comparison th,
-article.large-market-study .market-comparison td {
-  padding: .55em .8em;
-  text-align: left;
-  vertical-align: top;
-  overflow-wrap: anywhere;
-}
-article.large-market-study .market-comparison th:first-child { width: 21%; }
 article.large-market-study .payoff { margin: 1.15em 0; text-align: center; break-inside: avoid; }
 article.large-market-study .payoff .katex-display { margin: .4em 0 0; }
 article.large-market-study .katex-display { padding: .15em 0; }
 @media (max-width: 36em) {
-  article.large-market-study .market-comparison th,
-  article.large-market-study .market-comparison td { padding: .45em .4em; }
-  article.large-market-study .market-comparison th:first-child { width: 25%; }
   article.large-market-study .katex-display { font-size: .88em; }
   article.large-market-study .limit-equation .katex-display { font-size: min(.95em, 3.45vw); }
 }
@@ -55,23 +38,6 @@ article.large-market-study .katex-display { padding: .15em 0; }
   <h3>What makes a good match?</h3>
   <p>Why did your first project go so well? Perhaps the client gives every designer clear feedback. Or perhaps your style was a particularly good fit for this client’s brief.</p>
   <p>I model two components of a match. <strong>Individual quality</strong> stays the same across partners, while <strong>pair-specific fit</strong> depends on who works with whom.</p>
-
-  <table class="market-comparison" aria-label="Examples of individual quality and pair-specific fit">
-    <thead>
-      <tr><th scope="col">Participant</th><th scope="col">Individual quality</th><th scope="col">Pair-specific fit</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row">Freelancer \(i\)</th>
-        <td>Technical skill and reliability \((u_i^*)\)</td>
-        <td rowspan="2">How well the designer’s style suits the client’s brief \((\theta_{ij})\)</td>
-      </tr>
-      <tr>
-        <th scope="row">Client \(j\)</th>
-        <td>Clear feedback and prompt payment \((\gamma_j^*)\)</td>
-      </tr>
-    </tbody>
-  </table>
 
   <p>Each participant’s expected reward combines the quality of their partner with the fit they share.</p>
   <div class="payoff">
