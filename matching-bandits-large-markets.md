@@ -37,7 +37,7 @@ article.large-market-study .katex-display { padding: .15em 0; }
   <h2>Model Formulation</h2>
   <h3>What makes a good match?</h3>
   <p>Why did your first project go so well? Perhaps the client gives every designer clear feedback. Or perhaps your style was a particularly good fit for this client’s brief.</p>
-  <p>I model two components of a match. <strong>Individual quality</strong> stays the same across partners, while <strong>pair-specific fit</strong> depends on who works with whom.</p>
+  <p>I model two components of a match. <strong>Individual quality</strong> (\(u_i^*\) for freelancer \(i\) and \(\gamma_j^*\) for client \(j\)) stays the same across partners, while <strong>pair-specific fit</strong> (\(\theta_{ij}\)) depends on who works with whom.</p>
 
   <p>Each participant’s expected reward combines the quality of their partner with the fit they share.</p>
   <div class="payoff">
