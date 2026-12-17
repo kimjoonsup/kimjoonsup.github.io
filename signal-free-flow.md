@@ -13,7 +13,10 @@ page_class: signal-flow
 
   <section class="sf-intro" aria-labelledby="motivation">
     <h2 id="motivation">Motivation</h2>
-    <p>A car waiting for a left-turn arrow can hold up an entire lane, even when there’s no oncoming traffic. Could autonomous vehicles <strong>reduce delays at a signal-free intersection</strong> by deciding when to proceed and when to yield?</p>
+    <p>Traffic lights help prevent accidents by regulating when vehicles enter an intersection. However, fixed-time signals follow a predetermined schedule, often forcing vehicles to wait unnecessarily even when there is no conflicting traffic.</p>
+    <p>This made us wonder whether, if every vehicle could observe its surroundings and adapt to the movements of nearby vehicles, we could reduce unnecessary waiting time while also avoiding collisions.</p>
+    <p>Taking this idea a step further, we wondered whether a centralized controller could use reinforcement learning to coordinate the movements of all vehicles approaching an intersection. By accounting for each vehicle’s destination and anticipating its future actions, could such a controller replace conventional traffic lights and prevent congestion from building up?</p>
+    <p>This question motivated our project.</p>
   </section>
 
   <section aria-labelledby="approach">
