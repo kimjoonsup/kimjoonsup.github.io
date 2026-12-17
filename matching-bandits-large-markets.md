@@ -33,20 +33,21 @@ article.large-market-study .katex-display { padding: .15em 0; }
   article.large-market-study .market-comparison td { padding: .45em .4em; }
   article.large-market-study .market-comparison th:first-child { width: 25%; }
   article.large-market-study .katex-display { font-size: .88em; }
+  article.large-market-study .limit-equation .katex-display { font-size: min(.95em, 3.45vw); }
 }
 </style>
 
 <div markdown="0">
 <section id="motivation">
   <h2>Motivation</h2>
-  <h3>How many potential partners can we actually explore?</h3>
   <p>Imagine you’re a freelance designer on a platform with <strong>10,000 potential clients</strong>. You can browse hundreds of job postings in an afternoon. But if each project takes a month and you work on one at a time, you can work with <strong>at most 12 clients in a year</strong>.</p>
 
   \[ \underbrace{N}_{\text{Potential partners}} \gg \underbrace{T}_{\text{Available interactions}} \]
 
-  <p>Your first project goes well, and the client offers you another. Do you accept or spend the next month trying a new collaboration? A prospective client faces a similar choice among designers.</p>
-  <p>Trying a new collaboration takes time on both sides. A larger platform gives you more choices, but it doesn’t give you more months in the year.</p>
-  <p><strong>How can participants learn their preferences and approach a stable matching when they can explore so few potential partners?</strong></p>
+  <p>One of the challenges that distinguishes matching platforms from conventional recommendation systems is the scarcity of feedback. A news or video recommendation system can learn an individual’s preferences through thousands of interactions, observing which articles they read or which videos they watch.</p>
+  <p>In matching markets, however, it is often impractical for an individual to participate in thousands of matches. A freelancer, for instance, may need to spend an entire month completing a project before learning how well they work with a particular client.</p>
+  <p>Motivated by this observation, I study matching markets in which the number of potential partners far exceeds the number of available interactions. In such markets, participants cannot explore every potential partner even once.</p>
+  <p><strong>How can we design matching algorithms that help participants find sufficiently good matches while exploring only a small fraction of the market?</strong></p>
 </section>
 
 <section id="model">
@@ -93,12 +94,46 @@ article.large-market-study .katex-display { padding: .15em 0; }
   <p>I assume that highly compatible pairs occur often enough to make a limited search worthwhile. The challenge is deciding when to keep looking and when to return to a promising partner.</p>
 </section>
 
-<section id="current-research-direction">
-  <h2>Current Research Direction</h2>
-  <h3>What should be the benchmark?</h3>
-  <p>A matching is stable if no freelancer and client would both prefer to work with each other over their current arrangements.</p>
-  <p>To evaluate learning in the infinite market, I start with a full-information benchmark in finite markets. As these markets grow, what reward can a participant expect from a stable matching? I am investigating how closely someone who explores only a small fraction of the market can approach that limiting reward.</p>
-  <p>I am exploring both centralized approaches, where the platform coordinates matches, and decentralized approaches, where participants make and respond to proposals directly.</p>
+<section id="theoretical-benchmark">
+  <h2>Theoretical Benchmark</h2>
+  <h3>What constitutes a good match in an infinite market?</h3>
+  <p>A natural benchmark in matching markets is a stable matching under full information. A matching is stable if no two participants would mutually prefer to leave their current partners and match with each other.</p>
+  <p>To establish a benchmark for an infinite market, I first investigate how individual rewards under stable matchings behave as finite markets grow arbitrarily large.</p>
+  <p>Consider a finite market with \(N\) freelancers and \(M\) clients. Let \(\rho=M/N\) denote the market size ratio, and consider a freelancer with individual quality \(a\).</p>
+
+  <h3>Theorem. Convergence of Stable Matching Rewards</h3>
+  <p>Under the model assumptions, I show that as \(N\to\infty\) with a fixed market size ratio \(\rho\geq 1\), the expected reward of a freelancer under the full-information stable matching converges to</p>
+
+  \[ \mathbb{E}\left[u_{i,\mu^*(i)}\mid u_i^*=a\right] \longrightarrow v_\rho(a), \]
+
+  <p>where</p>
+
+  <div class="limit-equation">
+    \[
+      \boxed{
+        v_\rho(a) =
+        \underbrace{c_1 Q_\gamma\left(1-\frac{1-F_u(a)}{\rho}\right)}_{\substack{\text{Partner quality}\\\text{contribution}}}
+        +
+        \underbrace{c_2}_{\substack{\text{Pair-specific fit}\\\text{contribution}}}
+      }
+    \]
+  </div>
+
+  <p>Here, \(F_u\) denotes the distribution function of freelancer quality, and \(Q_\gamma\) denotes the quantile function of client quality.</p>
+
+  <h3>Interpretation</h3>
+  <p>To understand this result, consider a balanced market with an equal number of freelancers and clients (\(\rho=1\)). The limiting reward simplifies to</p>
+
+  \[ v_1(a)=c_1 Q_\gamma(F_u(a))+c_2. \]
+
+  <p>For example, a freelancer at the 70th percentile of the freelancer quality distribution can expect a limiting reward equivalent to matching with a client at the 70th percentile of the client quality distribution, with perfect pair-specific fit.</p>
+  <p>As the market grows, participants have more opportunities to find highly compatible partners among those with similar relative rankings.</p>
+  <p><strong>I use this limiting reward as the benchmark for evaluating learning algorithms in infinitely large matching markets.</strong></p>
+</section>
+
+<section id="ongoing-work">
+  <h2>Ongoing Work</h2>
+  <p>I am currently developing centralized and decentralized matching algorithms that aim to approach this benchmark using only a limited number of interactions and noisy feedback from both sides.</p>
 </section>
 </div>
 
