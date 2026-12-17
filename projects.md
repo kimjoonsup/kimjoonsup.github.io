@@ -19,7 +19,7 @@ page_class: collection-page projects-page
 
   <a class="project-card" href="{{ "/projects/signal-free-flow/" | relative_url }}" aria-labelledby="project-title-signal-free-flow">
     <div class="project-image">
-      <img src="{{ "/assets/images/projects/signal-free-flow-poster.png" | relative_url }}" alt="Signal-Free Flow reinforcement learning project poster">
+      <img src="{{ "/assets/images/projects/signal-free-flow-simulation.png" | relative_url }}" alt="An orange car turning as other vehicles approach a simulated four-way intersection" style="object-fit: cover; object-position: 50% 37%;">
     </div>
     <div class="project-info">
       <p class="project-meta"><span>Reinforcement Learning Course</span><span aria-hidden="true">·</span><time datetime="2026-06">Jun 2026</time></p>
