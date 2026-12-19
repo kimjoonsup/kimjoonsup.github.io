@@ -5,7 +5,7 @@
 </head>
 <body>
 <header class="mast wrap">
-  <a class="brand" href="{{ '/' | relative_url }}" aria-label="Joonsup Kim home">JK</a>
+  <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home">{{ site.title | escape }}</a>
   <nav aria-label="Main navigation">
     {% assign current = page.url | split: '/' %}
     {% for item in site.navigation %}

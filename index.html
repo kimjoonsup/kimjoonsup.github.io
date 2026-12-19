@@ -11,19 +11,10 @@ title: "Joonsup Kim"
       <p>Before joining SNU, I studied mathematics and economics at Yonsei University.</p>
       {% include contact.html %}
     </div>
-    <figure class="picture" aria-label="Photos of Joonsup Kim">
-      <button type="button" class="photo" aria-label="Show next photo">
-        <img id="profile-photo" src="{{ '/assets/images/joonsup-kim-tennis.webp' | relative_url }}" fetchpriority="high" alt="Joonsup Kim on a tennis court" draggable="false">
-      </button>
-      <figcaption>
-        <span class="caption" aria-live="polite">University tennis tournament</span>
-        <span class="picker" role="group" aria-label="Choose a photo" hidden>
-          <button type="button" data-src="{{ '/assets/images/joonsup-kim-profile.webp' | relative_url }}" data-caption="Stamford Bridge, London" data-alt="Joonsup Kim at Stamford Bridge" aria-label="Show photo at Stamford Bridge, London" aria-pressed="false"></button>
-          <button type="button" data-src="{{ '/assets/images/joonsup-kim-tennis.webp' | relative_url }}" data-caption="University tennis tournament" data-alt="Joonsup Kim on a tennis court" aria-label="Show photo at university tennis tournament" aria-pressed="true"></button>
-        </span>
-      </figcaption>
+    <figure class="picture">
+      <img class="photo" id="profile-photo" src="{{ '/assets/images/joonsup-kim-profile.webp' | relative_url }}" fetchpriority="high" alt="Joonsup Kim at Stamford Bridge">
+      <figcaption>Stamford Bridge, London</figcaption>
     </figure>
   </section>
   {% include research-list.html %}
 </main>
-<script defer src="{{ '/assets/js/profile-carousel.js' | relative_url }}?v={{ site.github.build_revision }}"></script>
