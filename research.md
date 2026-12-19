@@ -10,7 +10,7 @@ page_class: research-page
 {% include research-list.html full=true %}
 <section class="undergrad">
   <h2>Undergraduate research</h2>
-  <p>At Yonsei University, I worked with Prof. Ji-hyun Lee on SIR and SEIR models. I used MATLAB simulations to explore how vaccination, social distancing, and quarantine affect disease spread.</p>
+  <p>At Yonsei University, I worked with Prof. Jeehyun Lee on SIR and SEIR models. I used MATLAB simulations to explore how vaccination, social distancing, and quarantine affect disease spread.</p>
   <div class="quiet">December 2021 – September 2022</div>
 </section>
 </div>

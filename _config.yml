@@ -6,6 +6,14 @@ lang: "en"
 excerpt_separator: "\n\n\n"
 date_format: "%B %d, %Y"
 
+# Keep repository notes and template examples out of the public site.
+exclude:
+  - README.md
+  - archive.html
+  - _posts/2017-01-01-advanced-examples.md
+  - _posts/2017-02-01-markdown-examples.md
+  - _posts/2017-03-01-welcome-to-jekyll.md
+
 # Layout
 
 show_excerpts: false            # show article excerpts instead of archive list on the home page
