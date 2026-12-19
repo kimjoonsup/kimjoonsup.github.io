@@ -8,6 +8,7 @@ date_format: "%B %d, %Y"
 
 # Keep repository notes and template examples out of the public site.
 exclude:
+  - Gemfile
   - README.md
   - archive.html
   - _posts/2017-01-01-advanced-examples.md
@@ -35,7 +36,6 @@ navigation:                     # accepts {file, title, url, icon, sidebaricon}
 
 external:                       # accepts {file, title, url, icon, sidebaricon}
   - {title: Mail, icon: envelope, url: "mailto:dankim99@snu.ac.kr"}
-  - {title: Github, icon: github, url: "https://github.com/kimjoonsup"}
   - {title: LinkedIn, icon: linkedin, url: "https://www.linkedin.com/in/%EC%A4%80%EC%84%AD-%EA%B9%80-b7965936b/"}
 
 comments:
